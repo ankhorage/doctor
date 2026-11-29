@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.15.23
+
+### Patch Changes
+
+- b19de79: Update dependencies: `@ankhorage/contracts`, `@ankhorage/rules-repository`.
+
 ## 0.15.22
 
 ### Patch Changes
