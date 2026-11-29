@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.15.22
+
+### Patch Changes
+
+- 0e8e65a: Synchronize the managed Bun runtime policy with Bun 1.4.5.
+
 ## 0.15.21
 
 ### Patch Changes
