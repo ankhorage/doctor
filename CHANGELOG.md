@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.15.27
+
+### Patch Changes
+
+- b4691d2: Update dependencies: `@ankhorage/contracts`.
+
 ## 0.15.26
 
 ### Patch Changes
