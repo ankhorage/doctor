@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.15.29
+
+### Patch Changes
+
+- 0310b08: Update dependencies: `@ankhorage/dependency-graph`.
+
 ## 0.15.28
 
 ### Patch Changes
