@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.15.33
+
+### Patch Changes
+
+- 8fedded: Update dependencies: `@ankhorage/contracts`.
+
 ## 0.15.32
 
 ### Patch Changes
