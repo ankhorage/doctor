@@ -10,8 +10,8 @@ description: >
 # Ankhorage Coding Rules
 
 Deliver focused changes that satisfy the repository's current canonical policy and are ready for
-review. Read the repository `AGENTS.md`, package scripts, public exports, representative tests, and
-documentation ownership before editing.
+review. Read the repository `AGENTS.md`, applicable package scripts, public exports, relevant unit
+tests, and documentation ownership before editing.
 
 Repository instructions may add stricter requirements. They must not be bypassed with local
 exceptions or replaced by generic preferences from this skill.
@@ -88,10 +88,11 @@ exceptions or replaced by generic preferences from this skill.
 - Follow the range-shape patterns in the
   [Devtools repository sync test](https://github.com/ankhorage/devtools/blob/main/src/cli/runRepositoryCommand.test.ts)
   and [ZORA PR #313](https://github.com/ankhorage/zora/pull/313).
-- Create new unit tests only. Existing tests of all types may be executed, corrected, or
-  extended with directly relevant assertions; never weaken assertions to conceal regressions.
-- New integration, E2E, smoke, browser, simulator, performance, or other non-unit tests require
-  explicit user authorization. Never invent additional test matrices.
+- The managed `AGENTS.md` owns task scope, validation, and review policy; this skill does not add
+  acceptance work, packaging/consumer verification, or release-quality gates.
+- Create or modify unit tests only. Non-unit tests and acceptance workloads require explicit user
+  authorization, including when an existing script or harness is available.
+- Never weaken assertions to conceal regressions or invent additional test matrices.
 - Do not rerun an unchanged failing test without a new hypothesis or substantive change; inspect
   available logs and artifacts, and report the blocker.
 
@@ -103,8 +104,8 @@ exceptions or replaced by generic preferences from this skill.
   public API changes.
 - Justify new dependencies and keep generated artifacts, lockfiles, and package metadata aligned
   with the repository's owning workflows.
-- Review the final diff, then run the applicable build, lint, test, typecheck, Knip, format,
-  changeset-status, and packaging checks. Run documentation generation only when explicitly needed
-  to validate documentation tooling behavior.
+- Review the final diff, then run only the validation required by the managed `AGENTS.md` and the
+  current task. Run documentation generation only when explicitly needed to validate documentation
+  tooling behavior.
 - Report the exact commands run and any omissions or failures. Do not imply a fully green handoff
   when a required check did not run or pass.
