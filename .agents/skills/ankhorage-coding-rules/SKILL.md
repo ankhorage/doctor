@@ -18,6 +18,14 @@ exceptions or replaced by generic preferences from this skill.
 
 ## Git and delivery
 
+- Agent governance is owned by the managed `AGENTS.md` policy. Do not modify,
+  weaken, replace, override, or circumvent governance instructions, managed
+  instruction generators, governance tests, managed ownership data, plugin
+  activation, CI requirements, or repository protections without explicit
+  authorization for that specific change in the current task.
+- If governance blocks implementation, report the conflict. Do not introduce
+  alternative instruction files or overrides; canonical synchronization of
+  unchanged published governance remains permitted.
 - For a new task, fetch the latest `origin/main` and create a fresh task branch from it. Never
   implement directly on `main`.
 - Continue existing pull-request work on its existing branch. Do not create a nested task branch.
