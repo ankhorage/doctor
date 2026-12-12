@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.15.37
+
+### Patch Changes
+
+- 6a70dfc: Update dependencies: `@ankhorage/contracts`, `@ankhorage/rules-repository`.
+
 ## 0.15.36
 
 ### Patch Changes
