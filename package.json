@@ -140,8 +140,8 @@
     "@ankhorage/utility": "^1.11.0"
   },
   "devDependencies": {
-    "@ankhorage/ankh": "^0.13.8",
-    "@ankhorage/devtools": "^2.17.3",
+    "@ankhorage/ankh": "^0.13.9",
+    "@ankhorage/devtools": "^2.18.0",
     "@ankhorage/paradox": "^0.7.3",
     "@types/bun": "^1.4.5",
     "@types/node": "^26.6.12",
