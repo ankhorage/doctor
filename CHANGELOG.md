@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.15.39
+
+### Patch Changes
+
+- fa8db9d: Update dependencies: `@ankhorage/utility`.
+
 ## 0.15.38
 
 ### Patch Changes
