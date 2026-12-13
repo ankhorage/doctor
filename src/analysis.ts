@@ -11,6 +11,7 @@ import {
 import type { Capability } from '@ankhorage/contracts/capability';
 import { REPOSITORY_RULE_METADATA } from '@ankhorage/rules-repository';
 import { uniqueSortedStrings } from '@ankhorage/utility/array';
+import { parseSemanticVersion } from '@ankhorage/utility/semver';
 
 import { readCapabilityCatalogAsync } from './capabilityCatalog.js';
 import type { DoctorDiagnostic, DoctorPolicyProfile, DoctorRuleId } from './diagnostics.js';
@@ -39,6 +40,8 @@ export interface DoctorAnalysisRequest {
   readonly cwd: string;
   readonly inputPath?: string;
   readonly repositoryMetadata?: DoctorRepositoryMetadataOptions;
+  /** Explicit host-established migration context for required package-script validation. */
+  readonly requiredScriptContract?: 'devtools' | 'legacy';
   readonly mode: DoctorTargetMode;
 }
 
@@ -91,6 +94,19 @@ const REPO_MARKERS = [
 ] as const;
 
 const PUBLIC_PACKAGE_POLICY = REPOSITORY_RULE_METADATA.publicPackage;
+
+const DEVTOOLS_SCRIPT_CONTRACT_MAJOR = 3;
+
+const LEGACY_REQUIRED_SCRIPT_NAMES = {
+  'package.scripts.changeset-status.required': 'changeset:status',
+  'package.scripts.changeset.required': 'changeset',
+  'package.scripts.format-check.required': 'format:check',
+  'package.scripts.format.required': 'format',
+  'package.scripts.knip.required': 'knip:check',
+  'package.scripts.lint-fix.required': 'lint:fix',
+  'package.scripts.lint.required': 'lint',
+  'package.scripts.version-packages.required': 'version-packages',
+} as const satisfies Readonly<Partial<Record<DoctorRuleId, string>>>;
 
 const PROVIDER_SOURCE_CANDIDATES = [
   path.join('src', 'ankh.provider.ts'),
@@ -219,6 +235,7 @@ export async function analyzeDoctorTarget(
         packageJsonPath,
         plannedChanges,
         profile,
+        requiredScriptContract: request.requiredScriptContract,
         targetPath,
       })),
     );
@@ -374,6 +391,7 @@ async function analyzePackagePolicy(request: {
   readonly packageJsonPath: string;
   readonly plannedChanges: DoctorPlannedChange[];
   readonly profile: DoctorPolicyProfile;
+  readonly requiredScriptContract: DoctorAnalysisRequest['requiredScriptContract'];
   readonly targetPath: string;
 }): Promise<DoctorDiagnostic[]> {
   if (request.packageJson === null) {
@@ -479,7 +497,10 @@ async function analyzePackagePolicy(request: {
   }
 
   const scripts = isRecord(packageJson.scripts) ? packageJson.scripts : null;
-  for (const requirement of PUBLIC_PACKAGE_POLICY.requiredScripts) {
+  for (const requirement of requiredScriptsForPackage(
+    packageJson,
+    request.requiredScriptContract,
+  )) {
     if (scripts === null || !isNonEmptyString(scripts[requirement.name])) {
       diagnostics.push(
         createDiagnostic({
@@ -583,6 +604,53 @@ async function analyzePackagePolicy(request: {
       targetPath: request.targetPath,
     }),
   );
+}
+
+/*** Resolve the one required-script contract from host context or the declared Devtools toolchain. */
+function requiredScriptsForPackage(
+  packageJson: Record<string, unknown>,
+  explicitContract: DoctorAnalysisRequest['requiredScriptContract'],
+) {
+  const contract = explicitContract ?? requiredScriptContractForToolchain(packageJson);
+  return PUBLIC_PACKAGE_POLICY.requiredScripts.map((requirement) => ({
+    ...requirement,
+    name:
+      contract === 'legacy'
+        ? (legacyRequiredScriptName(requirement.ruleId) ?? requirement.name)
+        : requirement.name,
+  }));
+}
+
+/*** Resolve a renamed legacy script without widening the published stable rule-id union. */
+function legacyRequiredScriptName(ruleId: DoctorRuleId): string | undefined {
+  return Object.entries(LEGACY_REQUIRED_SCRIPT_NAMES).find(
+    ([candidate]) => candidate === ruleId,
+  )?.[1];
+}
+
+/*** Select the Devtools namespace only when the target's declared toolchain establishes it. */
+function requiredScriptContractForToolchain(
+  packageJson: Record<string, unknown>,
+): 'devtools' | 'legacy' {
+  const version =
+    packageJson.name === '@ankhorage/devtools'
+      ? packageJson.version
+      : findDevtoolsVersion(packageJson);
+  return semanticVersionMajor(version) >= DEVTOOLS_SCRIPT_CONTRACT_MAJOR ? 'devtools' : 'legacy';
+}
+
+/*** Find the declared Devtools toolchain version from the supported manifest dependency fields. */
+function findDevtoolsVersion(packageJson: Record<string, unknown>): unknown {
+  const dependencies = isRecord(packageJson.dependencies) ? packageJson.dependencies : {};
+  const devDependencies = isRecord(packageJson.devDependencies) ? packageJson.devDependencies : {};
+  return devDependencies['@ankhorage/devtools'] ?? dependencies['@ankhorage/devtools'];
+}
+
+/*** Return a declared exact or caret-range semantic-version major, or a non-matching sentinel. */
+function semanticVersionMajor(value: unknown): number {
+  if (typeof value !== 'string') return -1;
+  const parsed = parseSemanticVersion(value.startsWith('^') ? value.slice(1) : value);
+  return parsed?.major ?? -1;
 }
 
 function createChangesetsDependencyDiagnostic(request: {

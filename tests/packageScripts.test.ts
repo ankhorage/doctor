@@ -5,7 +5,7 @@ import { analyzeDoctorTarget } from '../src/index.js';
 import { createDoctorFixture } from './testSupport.js';
 
 describe('public package script policy', () => {
-  test('accepts the centrally synchronized knip:check contract', async () => {
+  test('accepts the legacy contract for the pre-major Devtools toolchain', async () => {
     const fixture = await createDoctorFixture({
       packageJson: createPublicPackageJson({
         'knip:check': 'ankhorage-knip',
@@ -59,6 +59,56 @@ describe('public package script policy', () => {
   });
 });
 
+describe('Devtools script namespace policy', () => {
+  test('accepts the published Devtools namespace for the major Devtools toolchain', async () => {
+    const fixture = await createDoctorFixture({
+      packageJson: createNamespacedPublicPackageJson('^3.0.0'),
+      withChangelog: true,
+      withChangeset: true,
+      withLicense: true,
+      withReadme: true,
+      extraFiles: createCanonicalWorkflowFiles(),
+    });
+
+    const result = await analyzeDoctorTarget({ cwd: fixture, mode: 'validate' });
+
+    expect(result.diagnostics).toEqual([]);
+  });
+
+  test('does not accept legacy scripts merely because they are present for a major Devtools toolchain', async () => {
+    const fixture = await createDoctorFixture({
+      packageJson: createPublicPackageJson({ 'knip:check': 'ankhorage-knip' }, '^3.0.0'),
+    });
+
+    const result = await analyzeDoctorTarget({ cwd: fixture, mode: 'validate' });
+    const diagnostic = result.diagnostics.find(
+      (entry) => entry.ruleId === 'package.scripts.lint.required',
+    );
+
+    expect(diagnostic?.message).toBe('Missing required package script: devtools:lint:check');
+    expect(diagnostic?.severity).toBe('error');
+  });
+
+  test('uses explicit migration context when the host has already established the target contract', async () => {
+    const fixture = await createDoctorFixture({
+      packageJson: createNamespacedPublicPackageJson('^2.18.6'),
+      withChangelog: true,
+      withChangeset: true,
+      withLicense: true,
+      withReadme: true,
+      extraFiles: createCanonicalWorkflowFiles(),
+    });
+
+    const result = await analyzeDoctorTarget({
+      cwd: fixture,
+      mode: 'validate',
+      requiredScriptContract: 'devtools',
+    });
+
+    expect(result.diagnostics).toEqual([]);
+  });
+});
+
 function createCanonicalWorkflowFiles(): Readonly<Record<string, string>> {
   const workflow = (name: string) =>
     `name: ${name}\n\njobs:\n  validate:\n    steps:\n      - uses: oven-sh/setup-bun@v2\n        with:\n          bun-version: '${REPOSITORY_RULE_METADATA.runtime.bun.version}'\n`;
@@ -71,7 +121,38 @@ function createCanonicalWorkflowFiles(): Readonly<Record<string, string>> {
   );
 }
 
-function createPublicPackageJson(knipScript: Readonly<Record<string, string>>) {
+function createNamespacedPublicPackageJson(devtoolsVersion: string) {
+  const packageJson = createPublicPackageJson({}, devtoolsVersion);
+  const scripts = packageJson.scripts as Record<string, string>;
+  const legacyScriptNames = [
+    'changeset',
+    'changeset:status',
+    'format',
+    'format:check',
+    'knip:check',
+    'lint',
+    'lint:fix',
+    'version-packages',
+  ];
+  const scriptsWithoutLegacyNames = Object.fromEntries(
+    Object.entries(scripts).filter(([scriptName]) => !legacyScriptNames.includes(scriptName)),
+  );
+  const canonicalScripts = Object.fromEntries(
+    REPOSITORY_RULE_METADATA.publicPackage.requiredScripts.map(({ name }) => [
+      name,
+      'bun run canonical-script',
+    ]),
+  );
+
+  packageJson.scripts = { ...scriptsWithoutLegacyNames, ...canonicalScripts };
+
+  return packageJson;
+}
+
+function createPublicPackageJson(
+  knipScript: Readonly<Record<string, string>>,
+  devtoolsVersion = '^1.8.0',
+) {
   return {
     name: '@ankhorage/devtools-synchronized-fixture',
     version: '1.0.0',
@@ -110,7 +191,7 @@ function createPublicPackageJson(knipScript: Readonly<Record<string, string>>) {
       ...knipScript,
     },
     devDependencies: {
-      '@ankhorage/devtools': '^1.8.0',
+      '@ankhorage/devtools': devtoolsVersion,
       '@types/bun': REPOSITORY_RULE_METADATA.runtime.bun.typesRange,
       '@types/node': '^25.6.0',
       typescript: '^5.9.3',
