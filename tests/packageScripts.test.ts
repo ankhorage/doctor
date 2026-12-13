@@ -26,7 +26,7 @@ describe('public package script policy', () => {
     const packageJson = createPublicPackageJson({
       'knip:check': 'ankhorage-knip',
     });
-    const scripts = packageJson.scripts as Record<string, string>;
+    const { scripts } = packageJson;
     delete scripts['test:standalone'];
     const fixture = await createDoctorFixture({
       packageJson,
@@ -123,7 +123,7 @@ function createCanonicalWorkflowFiles(): Readonly<Record<string, string>> {
 
 function createNamespacedPublicPackageJson(devtoolsVersion: string) {
   const packageJson = createPublicPackageJson({}, devtoolsVersion);
-  const scripts = packageJson.scripts as Record<string, string>;
+  const { scripts } = packageJson;
   const legacyScriptNames = [
     'changeset',
     'changeset:status',
@@ -152,7 +152,7 @@ function createNamespacedPublicPackageJson(devtoolsVersion: string) {
 function createPublicPackageJson(
   knipScript: Readonly<Record<string, string>>,
   devtoolsVersion = '^1.8.0',
-) {
+): Record<string, unknown> & { scripts: Record<string, string> } {
   return {
     name: '@ankhorage/devtools-synchronized-fixture',
     version: '1.0.0',
