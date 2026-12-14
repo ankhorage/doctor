@@ -10,9 +10,9 @@ import { capabilityCatalogExports } from './capabilityCatalogExports.js';
 const CAPABILITIES_SOURCE_PATH = 'src/capabilities/index.ts';
 
 type CatalogResolution =
-  | { readonly capabilities: readonly Capability[]; readonly path: string; readonly reason: null }
+  | { readonly capabilities: null; readonly path: null; readonly reason: null }
   | { readonly capabilities: null; readonly path: string; readonly reason: string }
-  | { readonly capabilities: null; readonly path: null; readonly reason: null };
+  | { readonly capabilities: readonly Capability[]; readonly path: string; readonly reason: null };
 
 /*** Read an opted-in package catalog without executing target package code. */
 export async function readCapabilityCatalogAsync(

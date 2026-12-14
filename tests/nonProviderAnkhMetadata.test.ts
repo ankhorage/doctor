@@ -2,6 +2,7 @@ import { expect, test } from 'bun:test';
 
 import { analyzeDoctorTarget } from '../src/analysis.js';
 import { findDoctorCommandByStandaloneName, runDoctorCommand } from '../src/commands.js';
+
 import { createCapturedCommandContext, createDoctorFixture } from './testSupport.js';
 
 const NON_PROVIDER_CAPABILITIES = [
@@ -49,17 +50,17 @@ const NON_PROVIDER_PACKAGE_JSON: Record<string, unknown> = {
   },
   scripts: {
     build: 'bun x tsc -p tsconfig.build.json',
-    typecheck: 'bun x tsc --noEmit -p tsconfig.json',
-    lint: 'ankhorage-eslint . --max-warnings=0',
-    'lint:fix': 'ankhorage-eslint . --fix --max-warnings=0',
-    format: 'ankhorage-prettier --write .',
-    'format:check': 'ankhorage-prettier --check .',
-    test: 'bun test',
-    'test:standalone': 'bun test tests/standaloneContract.test.ts',
-    'knip:check': 'ankhorage-knip',
-    docs: 'echo docs',
     changeset: 'changeset',
     'changeset:status': 'changeset status --since=origin/main',
+    docs: 'echo docs',
+    format: 'ankhorage-prettier --write .',
+    'format:check': 'ankhorage-prettier --check .',
+    'knip:check': 'ankhorage-knip',
+    lint: 'ankhorage-eslint . --max-warnings=0',
+    'lint:fix': 'ankhorage-eslint . --fix --max-warnings=0',
+    test: 'bun test',
+    'test:standalone': 'bun test tests/standaloneContract.test.ts',
+    typecheck: 'bun x tsc --noEmit -p tsconfig.json',
     'version-packages': 'changeset version',
   },
   devDependencies: {

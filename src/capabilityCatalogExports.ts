@@ -24,7 +24,7 @@ export function capabilityCatalogExports(
 }
 
 /*** Select one concrete target from a Node package export condition object. */
-function readCapabilityExportTarget(value: unknown): string | null {
+function readCapabilityExportTarget(value: unknown): null | string {
   if (typeof value === 'string') return value;
   if (!isRecord(value)) return null;
   for (const candidate of [value.import, value.default, value.types]) {

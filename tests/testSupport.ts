@@ -12,7 +12,7 @@ export interface CapturedCommandContext {
 
 export interface DoctorFixtureOptions {
   readonly extraFiles?: Readonly<Record<string, string>>;
-  readonly packageJson?: Record<string, unknown> | 'invalid-json' | null;
+  readonly packageJson?: 'invalid-json' | null | Record<string, unknown>;
   readonly withBunLock?: boolean;
   readonly withChangelog?: boolean;
   readonly withChangeset?: boolean;

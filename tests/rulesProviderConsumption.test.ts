@@ -1,8 +1,10 @@
-import { listArchitectureProfiles } from '@ankhorage/rules-architecture';
-import { REPOSITORY_RULE_IDS, REPOSITORY_RULE_METADATA } from '@ankhorage/rules-repository';
 import { describe, expect, test } from 'bun:test';
 
+import { listArchitectureProfiles } from '@ankhorage/rules-architecture';
+import { REPOSITORY_RULE_IDS, REPOSITORY_RULE_METADATA } from '@ankhorage/rules-repository';
+
 import { analyzeDoctorTargetWithCliLayout } from '../src/cliLayoutAnalysis.js';
+
 import { createDoctorFixture } from './testSupport.js';
 
 const ANKHORAGE_PROFILE = getAnkhorageProfile();

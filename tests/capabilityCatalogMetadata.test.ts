@@ -1,6 +1,7 @@
 import { expect, test } from 'bun:test';
 
 import { analyzeDoctorTarget } from '../src/analysis.js';
+
 import { createDoctorFixture } from './testSupport.js';
 
 const catalogRules = [
@@ -250,8 +251,8 @@ test('capability catalog metadata allows provider command subsets with runtime-o
 async function analyzeCatalog(input: {
   readonly catalog: readonly Record<string, unknown>[];
   readonly metadata: readonly Record<string, unknown>[];
-  readonly providerSource?: string;
   readonly catalogSource?: string;
+  readonly providerSource?: string;
 }) {
   const fixture = await createDoctorFixture({
     packageJson: {

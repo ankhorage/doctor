@@ -1,7 +1,9 @@
-import type { Capability } from '@ankhorage/contracts/capability';
 import { describe, expect, test } from 'bun:test';
 
+import type { Capability } from '@ankhorage/contracts/capability';
+
 import { findDoctorCommandByStandaloneName, runDoctorCommand } from '../src/commands.js';
+
 import {
   createCapturedCommandContext,
   createDoctorFixture,

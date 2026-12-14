@@ -1,7 +1,9 @@
-import { REPOSITORY_RULE_METADATA } from '@ankhorage/rules-repository';
 import { describe, expect, test } from 'bun:test';
 
+import { REPOSITORY_RULE_METADATA } from '@ankhorage/rules-repository';
+
 import { analyzeDoctorTarget } from '../src/index.js';
+
 import { createDoctorFixture } from './testSupport.js';
 
 describe('public package script policy', () => {

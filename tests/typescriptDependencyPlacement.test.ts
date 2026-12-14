@@ -1,6 +1,7 @@
 import { describe, expect, test } from 'bun:test';
 
 import { analyzeDoctorTarget } from '../src/index.js';
+
 import { createDoctorFixture } from './testSupport.js';
 
 describe('TypeScript dependency placement policy', () => {

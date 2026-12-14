@@ -5,6 +5,7 @@ import { expect, test } from 'bun:test';
 
 import { analyzeAuthReadiness } from '../src/authReadinessAnalysis.js';
 import { findDoctorCommandByStandaloneName, runDoctorCommand } from '../src/commands.js';
+
 import { createCapturedCommandContext, createDoctorFixture } from './testSupport.js';
 
 test('Auth 5 readiness surfaces exact native schemes and app-build requirements', () => {
@@ -82,7 +83,7 @@ function createManifest() {
       targets: {
         web: { enabled: true },
         android: { enabled: true, package: 'com.ankh.android', scheme: 'ankh-android' },
-        ios: { enabled: true, bundleIdentifier: 'com.ankh.ios', scheme: 'ankh-ios' },
+        ios: { bundleIdentifier: 'com.ankh.ios', enabled: true, scheme: 'ankh-ios' },
       },
     },
     infra: {
@@ -93,7 +94,7 @@ function createManifest() {
         oauth: {
           enabled: true,
           callbackRoute: '/auth/callback',
-          providers: [{ id: 'google', enabled: true, credentialsRef: 'auth/oauth/google' }],
+          providers: [{ credentialsRef: 'auth/oauth/google', enabled: true, id: 'google' }],
         },
       },
     },

@@ -1,5 +1,6 @@
-import type { AnkhRuntimeCommandProvider } from '@ankhorage/ankh';
 import { describe, expect, test } from 'bun:test';
+
+import type { AnkhRuntimeCommandProvider } from '@ankhorage/ankh';
 
 import { CAPABILITIES } from '../src/capabilities/index.js';
 import provider, { createDoctorRuntimeProvider } from '../src/cli/index.js';

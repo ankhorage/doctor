@@ -1,6 +1,7 @@
 import { describe, expect, test } from 'bun:test';
 
 import { analyzeDoctorTarget } from '../src/index.js';
+
 import { createDoctorFixture } from './testSupport.js';
 
 describe('devtools dependency placement policy', () => {
@@ -67,16 +68,16 @@ function createPublicPackageJson(options: {
     packageManager: 'bun@1.3.13',
     scripts: {
       build: 'echo build',
-      typecheck: 'echo typecheck',
-      lint: 'ankhorage-eslint . --max-warnings=0',
-      'lint:fix': 'ankhorage-eslint . --fix --max-warnings=0',
-      format: 'ankhorage-prettier --write .',
-      'format:check': 'ankhorage-prettier --check .',
-      test: 'bun test',
-      'knip:check': 'ankhorage-knip',
-      docs: 'echo docs',
       changeset: 'changeset',
       'changeset:status': 'changeset status --since=origin/main',
+      docs: 'echo docs',
+      format: 'ankhorage-prettier --write .',
+      'format:check': 'ankhorage-prettier --check .',
+      'knip:check': 'ankhorage-knip',
+      lint: 'ankhorage-eslint . --max-warnings=0',
+      'lint:fix': 'ankhorage-eslint . --fix --max-warnings=0',
+      test: 'bun test',
+      typecheck: 'echo typecheck',
       'version-packages': 'changeset version',
     },
     devDependencies: {

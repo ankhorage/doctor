@@ -16,9 +16,9 @@ describe('secret-store manifest diagnostics', () => {
             callbackRoute: '/auth/callback',
             providers: [
               {
-                id: 'google',
-                enabled: true,
                 credentialsRef: 'auth/oauth/google',
+                enabled: true,
+                id: 'google',
               },
             ],
           },
@@ -39,7 +39,7 @@ describe('secret-store manifest diagnostics', () => {
           oauth: {
             enabled: true,
             callbackRoute: '/auth/callback',
-            providers: [{ id: 'google', enabled: true }],
+            providers: [{ enabled: true, id: 'google' }],
           },
         },
       },
@@ -66,10 +66,10 @@ describe('secret-store manifest diagnostics', () => {
             callbackRoute: '/auth/callback',
             providers: [
               {
-                id: 'google',
-                enabled: true,
-                credentialsRef: 'auth/oauth/google',
                 clientSecret: 'sentinel-secret-value',
+                credentialsRef: 'auth/oauth/google',
+                enabled: true,
+                id: 'google',
               },
             ],
           },
@@ -96,14 +96,14 @@ describe('secret-store manifest diagnostics', () => {
             callbackRoute: 'auth/callback',
             providers: [
               {
-                id: 'google',
-                enabled: true,
                 credentialsRef: '/auth//oauth/google/',
+                enabled: true,
+                id: 'google',
               },
               {
-                id: 'google',
-                enabled: false,
                 credentialsRef: 'auth/oauth/google-disabled',
+                enabled: false,
+                id: 'google',
               },
             ],
           },
@@ -123,8 +123,8 @@ describe('secret-store manifest diagnostics', () => {
         settings: createSettings(),
         infra: {
           auth: {
-            scope: 'global',
             provider: 'supabase',
+            scope: 'global',
           },
         },
       }),

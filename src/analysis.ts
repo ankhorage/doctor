@@ -39,11 +39,11 @@ export interface DoctorRepositoryMetadataOptions {
 
 export interface DoctorAnalysisRequest {
   readonly cwd: string;
+  readonly mode: DoctorTargetMode;
   readonly inputPath?: string;
   readonly repositoryMetadata?: DoctorRepositoryMetadataOptions;
   /** Explicit host-established migration context for required package-script validation. */
   readonly requiredScriptContract?: 'devtools' | 'legacy';
-  readonly mode: DoctorTargetMode;
 }
 
 export interface DoctorPlannedChange {
@@ -68,9 +68,9 @@ export interface DoctorAnalysisResult {
   readonly hasPackageJson: boolean;
   readonly plannedChanges: readonly DoctorPlannedChange[];
   readonly profile: DoctorPolicyProfile;
-  readonly readiness?: readonly DoctorReadiness[];
   readonly repoMarkers: readonly string[];
   readonly targetPath: string;
+  readonly readiness?: readonly DoctorReadiness[];
 }
 
 interface ProviderInspectionResult {
@@ -255,7 +255,7 @@ export async function analyzeDoctorTarget(
 }
 
 async function analyzeRepoPolicy(request: {
-  readonly packageJson: Record<string, unknown> | null;
+  readonly packageJson: null | Record<string, unknown>;
   readonly plannedChanges: DoctorPlannedChange[];
   readonly profile: DoctorPolicyProfile;
   readonly repoMarkers: readonly string[];
@@ -378,7 +378,7 @@ async function hasPendingPackageReleaseChangesetAsync(
 }
 
 async function analyzePackagePolicy(request: {
-  readonly packageJson: Record<string, unknown> | null;
+  readonly packageJson: null | Record<string, unknown>;
   readonly packageJsonPath: string;
   readonly plannedChanges: DoctorPlannedChange[];
   readonly profile: DoctorPolicyProfile;
@@ -649,8 +649,8 @@ function semanticVersionMajor(value: unknown): number {
 }
 
 function createChangesetsDependencyDiagnostic(request: {
-  readonly dependencies: Record<string, unknown> | null;
-  readonly devDependencies: Record<string, unknown> | null;
+  readonly dependencies: null | Record<string, unknown>;
+  readonly devDependencies: null | Record<string, unknown>;
   readonly packageJson: Record<string, unknown>;
   readonly packageJsonPath: string;
   readonly profile: DoctorPolicyProfile;
@@ -903,7 +903,7 @@ async function inspectProviderSource(request: {
   readonly profile: DoctorPolicyProfile;
 }): Promise<{
   readonly diagnostic: DoctorDiagnostic | null;
-  readonly result: ProviderInspectionResult | null;
+  readonly result: null | ProviderInspectionResult;
 }> {
   const sourcePath = await resolveProviderSourcePath(
     request.packageRoot,
@@ -991,7 +991,7 @@ async function inspectProviderSource(request: {
 async function resolveProviderSourcePath(
   packageRoot: string,
   metadataProviderPath: string,
-): Promise<string | null> {
+): Promise<null | string> {
   const candidates = new Set<string>();
   candidates.add(path.resolve(packageRoot, metadataProviderPath));
 
@@ -1028,7 +1028,7 @@ async function findRepoMarkers(targetPath: string): Promise<readonly string[]> {
 
 async function readPackageJson(packageJsonPath: string): Promise<{
   readonly diagnostic: DoctorDiagnostic | null;
-  readonly parsed: Record<string, unknown> | null;
+  readonly parsed: null | Record<string, unknown>;
 }> {
   let parsed: unknown;
 
@@ -1070,7 +1070,7 @@ async function readPackageJson(packageJsonPath: string): Promise<{
 
 function detectProfile(
   repoMarkers: readonly string[],
-  packageJson: Record<string, unknown> | null,
+  packageJson: null | Record<string, unknown>,
 ): DoctorPolicyProfile {
   if (packageJson !== null) {
     if (packageJson.name === 'ankhorage4') {
@@ -1271,7 +1271,7 @@ function expectsDevtools(packageJson: Record<string, unknown>): boolean {
 }
 
 function hasDependency(
-  dependencyMap: Record<string, unknown> | null,
+  dependencyMap: null | Record<string, unknown>,
   dependencyName: string,
 ): boolean {
   return dependencyMap !== null && isNonEmptyString(dependencyMap[dependencyName]);
@@ -1281,7 +1281,7 @@ function validateAnkhMetadataShape(
   value: unknown,
   providerPackage: boolean,
   hasPublicCapabilityCatalog: boolean,
-): string | null {
+): null | string {
   if (!isRecord(value)) {
     return 'package.json "ankh" metadata must be an object when present.';
   }

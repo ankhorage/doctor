@@ -4,6 +4,7 @@ import path from 'node:path';
 import { expect, test } from 'bun:test';
 
 import { runCli } from '../src/cli/standalone.js';
+
 import { createCapturedCommandContext, createDoctorFixture } from './testSupport.js';
 
 test('leaves an unrelated checkout exempt when an Ankhorage workflow validates it', async () => {

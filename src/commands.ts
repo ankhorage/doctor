@@ -32,9 +32,9 @@ export interface DoctorCommandDefinition {
   readonly capability: Capability['id'];
   readonly mode: DoctorTargetMode;
   readonly path: readonly [DoctorCommandName];
+  readonly run: DoctorCommandImplementation;
   readonly standaloneName: DoctorCommandName;
   readonly summary: string;
-  readonly run: DoctorCommandImplementation;
 }
 
 export interface DoctorCommandInvocation {

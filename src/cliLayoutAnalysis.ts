@@ -461,7 +461,7 @@ function toOwningPackageSpecifier(specifier: string): string {
   return `@ankhorage/${specifier.slice(DEPENDENCY_POLICY.compatibilityPackagePrefix.length)}`;
 }
 
-async function readPackageJson(packageJsonPath: string): Promise<Record<string, unknown> | null> {
+async function readPackageJson(packageJsonPath: string): Promise<null | Record<string, unknown>> {
   try {
     const parsed: unknown = JSON.parse(await fs.readFile(packageJsonPath, 'utf8'));
     return isRecord(parsed) ? parsed : null;
