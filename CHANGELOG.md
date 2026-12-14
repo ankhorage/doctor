@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.15.41
+
+### Patch Changes
+
+- 0e22f71: Update dependencies: `@ankhorage/utility`.
+
 ## 0.15.40
 
 ### Patch Changes
