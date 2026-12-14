@@ -10,6 +10,7 @@ import {
 } from '@ankhorage/capability';
 import type { Capability } from '@ankhorage/contracts/capability';
 import { REPOSITORY_RULE_METADATA } from '@ankhorage/rules-repository';
+import { REPOSITORY_RULE_METADATA as LEGACY_REPOSITORY_RULE_METADATA } from '@ankhorage/rules-repository-legacy';
 import { uniqueSortedStrings } from '@ankhorage/utility/array';
 import { parseSemanticVersion } from '@ankhorage/utility/semver';
 
@@ -96,17 +97,7 @@ const REPO_MARKERS = [
 const PUBLIC_PACKAGE_POLICY = REPOSITORY_RULE_METADATA.publicPackage;
 
 const DEVTOOLS_SCRIPT_CONTRACT_MAJOR = 3;
-
-const LEGACY_REQUIRED_SCRIPT_NAMES = {
-  'package.scripts.changeset-status.required': 'changeset:status',
-  'package.scripts.changeset.required': 'changeset',
-  'package.scripts.format-check.required': 'format:check',
-  'package.scripts.format.required': 'format',
-  'package.scripts.knip.required': 'knip:check',
-  'package.scripts.lint-fix.required': 'lint:fix',
-  'package.scripts.lint.required': 'lint',
-  'package.scripts.version-packages.required': 'version-packages',
-} as const satisfies Readonly<Partial<Record<DoctorRuleId, string>>>;
+const RULES_REPOSITORY_SCRIPT_CONTRACT_VERSION = { major: 0, minor: 8 };
 
 const PROVIDER_SOURCE_CANDIDATES = [
   path.join('src', 'ankh.provider.ts'),
@@ -612,31 +603,21 @@ function requiredScriptsForPackage(
   explicitContract: DoctorAnalysisRequest['requiredScriptContract'],
 ) {
   const contract = explicitContract ?? requiredScriptContractForToolchain(packageJson);
-  return PUBLIC_PACKAGE_POLICY.requiredScripts.map((requirement) => ({
-    ...requirement,
-    name:
-      contract === 'legacy'
-        ? (legacyRequiredScriptName(requirement.ruleId) ?? requirement.name)
-        : requirement.name,
-  }));
+  return contract === 'legacy'
+    ? LEGACY_REPOSITORY_RULE_METADATA.publicPackage.requiredScripts
+    : PUBLIC_PACKAGE_POLICY.requiredScripts;
 }
 
-/*** Resolve a renamed legacy script without widening the published stable rule-id union. */
-function legacyRequiredScriptName(ruleId: DoctorRuleId): string | undefined {
-  return Object.entries(LEGACY_REQUIRED_SCRIPT_NAMES).find(
-    ([candidate]) => candidate === ruleId,
-  )?.[1];
-}
-
-/*** Select the Devtools namespace only when the target's declared toolchain establishes it. */
+/*** Select the Devtools owner contract from its canonical Rules Repository declaration. */
 function requiredScriptContractForToolchain(
   packageJson: Record<string, unknown>,
 ): 'devtools' | 'legacy' {
-  const version =
-    packageJson.name === '@ankhorage/devtools'
-      ? packageJson.version
-      : findDevtoolsVersion(packageJson);
-  return semanticVersionMajor(version) >= DEVTOOLS_SCRIPT_CONTRACT_MAJOR ? 'devtools' : 'legacy';
+  if (packageJson.name === '@ankhorage/devtools') {
+    return isRulesRepositoryScriptNamespace(packageJson) ? 'devtools' : 'legacy';
+  }
+  return semanticVersionMajor(findDevtoolsVersion(packageJson)) >= DEVTOOLS_SCRIPT_CONTRACT_MAJOR
+    ? 'devtools'
+    : 'legacy';
 }
 
 /*** Find the declared Devtools toolchain version from the supported manifest dependency fields. */
@@ -644,6 +625,20 @@ function findDevtoolsVersion(packageJson: Record<string, unknown>): unknown {
   const dependencies = isRecord(packageJson.dependencies) ? packageJson.dependencies : {};
   const devDependencies = isRecord(packageJson.devDependencies) ? packageJson.devDependencies : {};
   return devDependencies['@ankhorage/devtools'] ?? dependencies['@ankhorage/devtools'];
+}
+
+/*** Determine whether Devtools declares the Rules Repository release that introduced its namespace. */
+function isRulesRepositoryScriptNamespace(packageJson: Record<string, unknown>): boolean {
+  const dependencies = isRecord(packageJson.dependencies) ? packageJson.dependencies : {};
+  const version = dependencies['@ankhorage/rules-repository'];
+  if (typeof version !== 'string') return false;
+  const parsed = parseSemanticVersion(version.startsWith('^') ? version.slice(1) : version);
+  return (
+    parsed !== null &&
+    (parsed.major > RULES_REPOSITORY_SCRIPT_CONTRACT_VERSION.major ||
+      (parsed.major === RULES_REPOSITORY_SCRIPT_CONTRACT_VERSION.major &&
+        parsed.minor >= RULES_REPOSITORY_SCRIPT_CONTRACT_VERSION.minor))
+  );
 }
 
 /*** Return a declared exact or caret-range semantic-version major, or a non-matching sentinel. */

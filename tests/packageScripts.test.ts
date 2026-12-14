@@ -59,6 +59,38 @@ describe('public package script policy', () => {
   });
 });
 
+describe('Devtools owner script policy', () => {
+  test('uses the Devtools owner canonical Rules Repository contract before PR #1150', async () => {
+    const fixture = await createDoctorFixture({
+      packageJson: createDevtoolsOwnerPackageJson('^0.7.0'),
+      withChangelog: true,
+      withChangeset: true,
+      withLicense: true,
+      withReadme: true,
+      extraFiles: createCanonicalWorkflowFiles(),
+    });
+
+    const result = await analyzeDoctorTarget({ cwd: fixture, mode: 'validate' });
+
+    expect(result.diagnostics).toEqual([]);
+  });
+
+  test('uses the Devtools owner canonical Rules Repository contract from PR #1150', async () => {
+    const fixture = await createDoctorFixture({
+      packageJson: createDevtoolsOwnerPackageJson('^0.8.0', true),
+      withChangelog: true,
+      withChangeset: true,
+      withLicense: true,
+      withReadme: true,
+      extraFiles: createCanonicalWorkflowFiles(),
+    });
+
+    const result = await analyzeDoctorTarget({ cwd: fixture, mode: 'validate' });
+
+    expect(result.diagnostics).toEqual([]);
+  });
+});
+
 describe('Devtools script namespace policy', () => {
   test('accepts the published Devtools namespace for the major Devtools toolchain', async () => {
     const fixture = await createDoctorFixture({
@@ -149,10 +181,46 @@ function createNamespacedPublicPackageJson(devtoolsVersion: string) {
   return packageJson;
 }
 
+function createDevtoolsOwnerPackageJson(
+  rulesRepositoryVersion: string,
+  namespacedScripts = false,
+): Record<string, unknown> & { scripts: Record<string, string> } {
+  const packageJson = namespacedScripts
+    ? createNamespacedPublicPackageJson('^2.18.6')
+    : createPublicPackageJson({ 'knip:check': 'ankhorage-knip' }, '^2.18.6');
+  const { ['@ankhorage/devtools']: _devtools, ...devDependencies } = packageJson.devDependencies;
+  const scripts = namespacedScripts
+    ? packageJson.scripts
+    : {
+        ...packageJson.scripts,
+        'knip:check': 'bun src/cli/bin/knip.ts check',
+        'lint:fix': 'bun src/cli/bin/eslint.ts apply',
+        lint: 'bun src/cli/bin/eslint.ts check',
+        format: 'bun src/cli/bin/prettier.ts apply',
+        'format:check': 'bun src/cli/bin/prettier.ts check',
+      };
+
+  return {
+    ...packageJson,
+    name: '@ankhorage/devtools',
+    dependencies: {
+      '@changesets/cli': '^3.0.0',
+      '@ankhorage/rules-repository': rulesRepositoryVersion,
+    },
+    devDependencies,
+    scripts,
+  };
+}
+
+type PublicPackageJson = Record<string, unknown> & {
+  devDependencies: Record<string, string>;
+  scripts: Record<string, string>;
+};
+
 function createPublicPackageJson(
   knipScript: Readonly<Record<string, string>>,
   devtoolsVersion = '^1.8.0',
-): Record<string, unknown> & { scripts: Record<string, string> } {
+): PublicPackageJson {
   return {
     name: '@ankhorage/devtools-synchronized-fixture',
     version: '1.0.0',
