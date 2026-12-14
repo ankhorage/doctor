@@ -1,14 +1,14 @@
 {
   "$schema": "https://json.schemastore.org/tsconfig",
-  "extends": "./tsconfig.json",
   "compilerOptions": {
-    "noEmit": false,
     "declaration": true,
     "declarationMap": true,
-    "sourceMap": true,
+    "noEmit": false,
+    "outDir": "dist",
     "rootDir": "src",
-    "outDir": "dist"
+    "sourceMap": true
   },
-  "include": ["src/**/*.ts"],
-  "exclude": ["dist", "node_modules", "tests/**/*.ts"]
+  "exclude": ["dist", "node_modules", "tests/**/*.ts"],
+  "extends": "./tsconfig.json",
+  "include": ["src/**/*.ts"]
 }

@@ -116,9 +116,9 @@ function createUnconfirmedApplicabilityAcquisition(
 }
 
 type MetadataSource =
+  | { readonly error: unknown; readonly kind: 'unreadable' }
   | { readonly kind: 'absent' }
-  | { readonly kind: 'present'; readonly source: string }
-  | { readonly error: unknown; readonly kind: 'unreadable' };
+  | { readonly kind: 'present'; readonly source: string };
 
 /*** Decode one discovered metadata document or surface its filesystem failure. */
 function acquireDiscoveredMetadata(

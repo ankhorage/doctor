@@ -230,7 +230,7 @@ function readRequiredRoute(
   key: 'postSignInRoute' | 'signInRoute',
   manifestPath: string,
   diagnostics: DoctorDiagnostic[],
-): string | null {
+): null | string {
   const value = flow[key];
 
   if (typeof value !== 'string' || value.trim() === '') {
@@ -252,7 +252,7 @@ function readOptionalRoutes(
   flow: Record<string, unknown>,
   manifestPath: string,
   diagnostics: DoctorDiagnostic[],
-): Pick<AuthFlowConfig, OptionalRouteKey> | null {
+): null | Pick<AuthFlowConfig, OptionalRouteKey> {
   const routes: Partial<Pick<AuthFlowConfig, OptionalRouteKey>> = {};
   let valid = true;
 

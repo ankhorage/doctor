@@ -178,7 +178,7 @@ function validateSecretStore(
   value: unknown,
   manifestPath: string,
   diagnostics: DoctorDiagnostic[],
-): string | null {
+): null | string {
   if (value === undefined) return null;
 
   if (!isRecord(value)) {

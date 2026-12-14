@@ -1,6 +1,7 @@
 import { expect, test } from 'bun:test';
 
 import { analyzeDoctorTarget } from '../src/analysis.js';
+
 import { createDoctorFixture } from './testSupport.js';
 
 const catalogRule = 'package.ankh.capabilities.catalog.valid';
@@ -12,7 +13,7 @@ const STORAGE_INPUT_SCHEMA = {
     storageId: { type: 'string' },
     bucket: { type: 'string' },
     path: { type: 'string' },
-    body: { type: 'string', format: 'base64' },
+    body: { format: 'base64', type: 'string' },
   },
 } as const;
 

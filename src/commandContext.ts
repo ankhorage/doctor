@@ -8,8 +8,8 @@ export interface DoctorCommandContext {
   readonly cwd: string;
   readonly env: NodeJS.ProcessEnv;
   readonly version: string;
-  writeStdout(text: string): void;
   writeStderr(text: string): void;
+  writeStdout(text: string): void;
 }
 
 export interface DoctorCommandRunResult {

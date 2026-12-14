@@ -1,6 +1,7 @@
 import { expect, test } from 'bun:test';
 
 import { analyzeDoctorTargetWithCliLayout } from '../src/index.js';
+
 import { createDoctorFixture } from './testSupport.js';
 
 test('Doctor analyzes an independently created repository without sibling state', async () => {

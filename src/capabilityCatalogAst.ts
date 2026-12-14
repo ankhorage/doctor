@@ -37,7 +37,7 @@ class StaticCatalogResolver {
   readonly #symbols = new Map<string, StaticValue>();
   readonly #activeSymbols: string[] = [];
 
-  private readonly materializedCatalog: readonly StaticValue[] | null;
+  private readonly materializedCatalog: null | readonly StaticValue[];
 
   constructor(
     private readonly packageRoot: string,

@@ -3,6 +3,7 @@ import { expect, test } from 'bun:test';
 import { runCli } from '../src/cli/standalone.js';
 import { analyzeDoctorTargetWithCliLayout } from '../src/dependencyPolicyAnalysis.js';
 import type { DoctorDiagnostic } from '../src/diagnostics.js';
+
 import { createCapturedCommandContext, createDoctorFixture } from './testSupport.js';
 
 const METADATA = {

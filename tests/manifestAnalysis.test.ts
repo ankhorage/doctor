@@ -5,6 +5,7 @@ import { describe, expect, test } from 'bun:test';
 
 import { analyzeDoctorTargetWithCliLayout } from '../src/cliLayoutAnalysis.js';
 import { analyzeAppManifest } from '../src/manifestAnalysis.js';
+
 import { createDoctorFixture } from './testSupport.js';
 
 describe('app manifest authentication diagnostics', () => {
@@ -13,8 +14,8 @@ describe('app manifest authentication diagnostics', () => {
       settings: createSettings(),
       infra: {
         auth: {
-          scope: 'global',
           provider: 'supabase',
+          scope: 'global',
         },
       },
     });
@@ -107,8 +108,8 @@ describe('app manifest authentication diagnostics', () => {
           provider: 'supabase',
           flow: createCanonicalFlow(),
           authorization: {
-            kind: 'ABAC',
             engine: 'cerbos',
+            kind: 'ABAC',
           },
         },
       },
@@ -121,8 +122,8 @@ describe('app manifest authentication diagnostics', () => {
           provider: 'supabase',
           flow: createCanonicalFlow(),
           authorization: {
-            kind: 'ACL',
             engine: 'implicit',
+            kind: 'ACL',
           },
         },
       },
@@ -180,8 +181,8 @@ describe('app manifest authentication diagnostics', () => {
         },
         infra: {
           auth: {
-            scope: 'global',
             provider: 'supabase',
+            scope: 'global',
           },
         },
       }),

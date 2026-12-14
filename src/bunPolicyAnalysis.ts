@@ -189,7 +189,7 @@ function withDiagnostics(
 /***
  * Reads a package manifest when it contains a JSON object.
  */
-async function readPackageJson(packageJsonPath: string): Promise<Record<string, unknown> | null> {
+async function readPackageJson(packageJsonPath: string): Promise<null | Record<string, unknown>> {
   try {
     const parsed = JSON.parse(await fs.readFile(packageJsonPath, 'utf8')) as unknown;
     return isRecord(parsed) ? parsed : null;
@@ -201,7 +201,7 @@ async function readPackageJson(packageJsonPath: string): Promise<Record<string, 
 /***
  * Reads a UTF-8 file while treating a missing managed path as absent.
  */
-async function readTextOrNull(filePath: string): Promise<string | null> {
+async function readTextOrNull(filePath: string): Promise<null | string> {
   try {
     return await fs.readFile(filePath, 'utf8');
   } catch (error) {

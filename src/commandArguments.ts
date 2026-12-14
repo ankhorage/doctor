@@ -2,15 +2,15 @@ import type { DoctorCommandDefinition } from './commands.js';
 
 export interface DoctorCommandArguments {
   readonly enforceRepositoryMetadata: boolean;
-  readonly inputPath?: string;
   readonly kind: 'run';
+  readonly inputPath?: string;
 }
 
 /*** Parse Doctor's single target path and explicit repository-metadata activation flag. */
 export function parseDoctorCommandArguments(
   command: DoctorCommandDefinition,
   argv: readonly string[],
-): { readonly kind: 'help' } | DoctorCommandArguments {
+): DoctorCommandArguments | { readonly kind: 'help' } {
   const [firstArg] = argv;
   if (argv.length === 1 && firstArg !== undefined && isHelpToken(firstArg)) {
     return { kind: 'help' };

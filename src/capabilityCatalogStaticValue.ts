@@ -1,4 +1,4 @@
-export type StaticValue = string | number | boolean | null | readonly StaticValue[] | StaticRecord;
+export type StaticValue = boolean | null | number | readonly StaticValue[] | StaticRecord | string;
 
 export interface StaticRecord {
   readonly [key: string]: StaticValue;
@@ -29,7 +29,7 @@ export function readStaticProperty(
 }
 
 /*** Read one JSON-compatible array as static catalog materialization input. */
-export function readStaticArray(value: unknown): readonly StaticValue[] | null {
+export function readStaticArray(value: unknown): null | readonly StaticValue[] {
   return Array.isArray(value) && value.every(isStaticValue) ? value : null;
 }
 

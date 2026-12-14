@@ -1,14 +1,16 @@
+import { describe, expect, test } from 'bun:test';
+
 import type { AnkhDiscoveredPackage, AnkhLoadedProvider } from '@ankhorage/ankh';
 import {
   createPackageRegistry,
   createProviderRegistry,
   runCli as runAnkhCli,
 } from '@ankhorage/ankh';
-import { describe, expect, test } from 'bun:test';
 
 import { CAPABILITIES } from '../src/capabilities/index.js';
 import { createDoctorRuntimeProvider } from '../src/cli/index.js';
 import { runCli } from '../src/cli/standalone.js';
+
 import { createCapturedCommandContext } from './testSupport.js';
 
 describe('standalone cli and provider-backed dispatch', () => {

@@ -10,7 +10,9 @@ import {
 } from '@ankhorage/capability';
 import type { Capability } from '@ankhorage/contracts/capability';
 import { REPOSITORY_RULE_METADATA } from '@ankhorage/rules-repository';
+import { REPOSITORY_RULE_METADATA as LEGACY_REPOSITORY_RULE_METADATA } from '@ankhorage/rules-repository-legacy';
 import { uniqueSortedStrings } from '@ankhorage/utility/array';
+import { parseSemanticVersion } from '@ankhorage/utility/semver';
 
 import { readCapabilityCatalogAsync } from './capabilityCatalog.js';
 import type { DoctorDiagnostic, DoctorPolicyProfile, DoctorRuleId } from './diagnostics.js';
@@ -37,9 +39,11 @@ export interface DoctorRepositoryMetadataOptions {
 
 export interface DoctorAnalysisRequest {
   readonly cwd: string;
+  readonly mode: DoctorTargetMode;
   readonly inputPath?: string;
   readonly repositoryMetadata?: DoctorRepositoryMetadataOptions;
-  readonly mode: DoctorTargetMode;
+  /** Explicit host-established migration context for required package-script validation. */
+  readonly requiredScriptContract?: 'devtools' | 'legacy';
 }
 
 export interface DoctorPlannedChange {
@@ -64,9 +68,9 @@ export interface DoctorAnalysisResult {
   readonly hasPackageJson: boolean;
   readonly plannedChanges: readonly DoctorPlannedChange[];
   readonly profile: DoctorPolicyProfile;
-  readonly readiness?: readonly DoctorReadiness[];
   readonly repoMarkers: readonly string[];
   readonly targetPath: string;
+  readonly readiness?: readonly DoctorReadiness[];
 }
 
 interface ProviderInspectionResult {
@@ -91,6 +95,9 @@ const REPO_MARKERS = [
 ] as const;
 
 const PUBLIC_PACKAGE_POLICY = REPOSITORY_RULE_METADATA.publicPackage;
+
+const DEVTOOLS_SCRIPT_CONTRACT_MAJOR = 3;
+const RULES_REPOSITORY_SCRIPT_CONTRACT_VERSION = { major: 0, minor: 8 };
 
 const PROVIDER_SOURCE_CANDIDATES = [
   path.join('src', 'ankh.provider.ts'),
@@ -219,6 +226,7 @@ export async function analyzeDoctorTarget(
         packageJsonPath,
         plannedChanges,
         profile,
+        requiredScriptContract: request.requiredScriptContract,
         targetPath,
       })),
     );
@@ -247,7 +255,7 @@ export async function analyzeDoctorTarget(
 }
 
 async function analyzeRepoPolicy(request: {
-  readonly packageJson: Record<string, unknown> | null;
+  readonly packageJson: null | Record<string, unknown>;
   readonly plannedChanges: DoctorPlannedChange[];
   readonly profile: DoctorPolicyProfile;
   readonly repoMarkers: readonly string[];
@@ -370,10 +378,11 @@ async function hasPendingPackageReleaseChangesetAsync(
 }
 
 async function analyzePackagePolicy(request: {
-  readonly packageJson: Record<string, unknown> | null;
+  readonly packageJson: null | Record<string, unknown>;
   readonly packageJsonPath: string;
   readonly plannedChanges: DoctorPlannedChange[];
   readonly profile: DoctorPolicyProfile;
+  readonly requiredScriptContract: DoctorAnalysisRequest['requiredScriptContract'];
   readonly targetPath: string;
 }): Promise<DoctorDiagnostic[]> {
   if (request.packageJson === null) {
@@ -479,7 +488,10 @@ async function analyzePackagePolicy(request: {
   }
 
   const scripts = isRecord(packageJson.scripts) ? packageJson.scripts : null;
-  for (const requirement of PUBLIC_PACKAGE_POLICY.requiredScripts) {
+  for (const requirement of requiredScriptsForPackage(
+    packageJson,
+    request.requiredScriptContract,
+  )) {
     if (scripts === null || !isNonEmptyString(scripts[requirement.name])) {
       diagnostics.push(
         createDiagnostic({
@@ -585,9 +597,60 @@ async function analyzePackagePolicy(request: {
   );
 }
 
+/*** Resolve the one required-script contract from host context or the declared Devtools toolchain. */
+function requiredScriptsForPackage(
+  packageJson: Record<string, unknown>,
+  explicitContract: DoctorAnalysisRequest['requiredScriptContract'],
+) {
+  const contract = explicitContract ?? requiredScriptContractForToolchain(packageJson);
+  return contract === 'legacy'
+    ? LEGACY_REPOSITORY_RULE_METADATA.publicPackage.requiredScripts
+    : PUBLIC_PACKAGE_POLICY.requiredScripts;
+}
+
+/*** Select the Devtools owner contract from its canonical Rules Repository declaration. */
+function requiredScriptContractForToolchain(
+  packageJson: Record<string, unknown>,
+): 'devtools' | 'legacy' {
+  if (packageJson.name === '@ankhorage/devtools') {
+    return isRulesRepositoryScriptNamespace(packageJson) ? 'devtools' : 'legacy';
+  }
+  return semanticVersionMajor(findDevtoolsVersion(packageJson)) >= DEVTOOLS_SCRIPT_CONTRACT_MAJOR
+    ? 'devtools'
+    : 'legacy';
+}
+
+/*** Find the declared Devtools toolchain version from the supported manifest dependency fields. */
+function findDevtoolsVersion(packageJson: Record<string, unknown>): unknown {
+  const dependencies = isRecord(packageJson.dependencies) ? packageJson.dependencies : {};
+  const devDependencies = isRecord(packageJson.devDependencies) ? packageJson.devDependencies : {};
+  return devDependencies['@ankhorage/devtools'] ?? dependencies['@ankhorage/devtools'];
+}
+
+/*** Determine whether Devtools declares the Rules Repository release that introduced its namespace. */
+function isRulesRepositoryScriptNamespace(packageJson: Record<string, unknown>): boolean {
+  const dependencies = isRecord(packageJson.dependencies) ? packageJson.dependencies : {};
+  const version = dependencies['@ankhorage/rules-repository'];
+  if (typeof version !== 'string') return false;
+  const parsed = parseSemanticVersion(version.startsWith('^') ? version.slice(1) : version);
+  return (
+    parsed !== null &&
+    (parsed.major > RULES_REPOSITORY_SCRIPT_CONTRACT_VERSION.major ||
+      (parsed.major === RULES_REPOSITORY_SCRIPT_CONTRACT_VERSION.major &&
+        parsed.minor >= RULES_REPOSITORY_SCRIPT_CONTRACT_VERSION.minor))
+  );
+}
+
+/*** Return a declared exact or caret-range semantic-version major, or a non-matching sentinel. */
+function semanticVersionMajor(value: unknown): number {
+  if (typeof value !== 'string') return -1;
+  const parsed = parseSemanticVersion(value.startsWith('^') ? value.slice(1) : value);
+  return parsed?.major ?? -1;
+}
+
 function createChangesetsDependencyDiagnostic(request: {
-  readonly dependencies: Record<string, unknown> | null;
-  readonly devDependencies: Record<string, unknown> | null;
+  readonly dependencies: null | Record<string, unknown>;
+  readonly devDependencies: null | Record<string, unknown>;
   readonly packageJson: Record<string, unknown>;
   readonly packageJsonPath: string;
   readonly profile: DoctorPolicyProfile;
@@ -840,7 +903,7 @@ async function inspectProviderSource(request: {
   readonly profile: DoctorPolicyProfile;
 }): Promise<{
   readonly diagnostic: DoctorDiagnostic | null;
-  readonly result: ProviderInspectionResult | null;
+  readonly result: null | ProviderInspectionResult;
 }> {
   const sourcePath = await resolveProviderSourcePath(
     request.packageRoot,
@@ -928,7 +991,7 @@ async function inspectProviderSource(request: {
 async function resolveProviderSourcePath(
   packageRoot: string,
   metadataProviderPath: string,
-): Promise<string | null> {
+): Promise<null | string> {
   const candidates = new Set<string>();
   candidates.add(path.resolve(packageRoot, metadataProviderPath));
 
@@ -965,7 +1028,7 @@ async function findRepoMarkers(targetPath: string): Promise<readonly string[]> {
 
 async function readPackageJson(packageJsonPath: string): Promise<{
   readonly diagnostic: DoctorDiagnostic | null;
-  readonly parsed: Record<string, unknown> | null;
+  readonly parsed: null | Record<string, unknown>;
 }> {
   let parsed: unknown;
 
@@ -1007,7 +1070,7 @@ async function readPackageJson(packageJsonPath: string): Promise<{
 
 function detectProfile(
   repoMarkers: readonly string[],
-  packageJson: Record<string, unknown> | null,
+  packageJson: null | Record<string, unknown>,
 ): DoctorPolicyProfile {
   if (packageJson !== null) {
     if (packageJson.name === 'ankhorage4') {
@@ -1208,7 +1271,7 @@ function expectsDevtools(packageJson: Record<string, unknown>): boolean {
 }
 
 function hasDependency(
-  dependencyMap: Record<string, unknown> | null,
+  dependencyMap: null | Record<string, unknown>,
   dependencyName: string,
 ): boolean {
   return dependencyMap !== null && isNonEmptyString(dependencyMap[dependencyName]);
@@ -1218,7 +1281,7 @@ function validateAnkhMetadataShape(
   value: unknown,
   providerPackage: boolean,
   hasPublicCapabilityCatalog: boolean,
-): string | null {
+): null | string {
   if (!isRecord(value)) {
     return 'package.json "ankh" metadata must be an object when present.';
   }

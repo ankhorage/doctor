@@ -1,6 +1,7 @@
 import { describe, expect, test } from 'bun:test';
 
 import { analyzeDoctorTargetWithCliLayout } from '../src/cliLayoutAnalysis.js';
+
 import { createDoctorFixture } from './testSupport.js';
 
 describe('target package architecture policy', () => {
@@ -180,11 +181,11 @@ describe('target package architecture policy', () => {
     const fixture = await createDoctorFixture({
       packageJson: createInternalPackageJson(),
       extraFiles: {
-        'src/features/orders/domain/order.ts': 'export const order = 1;\n',
-        'src/features/orders/application/createOrder.ts':
-          "import { order } from '../domain/order'; export const createOrder = () => order;\n",
         'src/features/orders/adapters/outbound/repository.ts':
           "import { createOrder } from '../../application/createOrder'; export const repository = createOrder;\n",
+        'src/features/orders/application/createOrder.ts':
+          "import { order } from '../domain/order'; export const createOrder = () => order;\n",
+        'src/features/orders/domain/order.ts': 'export const order = 1;\n',
         'src/features/value/domain/value.ts': 'export const value = 1;\n',
       },
     });
@@ -213,12 +214,12 @@ describe('target package architecture policy', () => {
     const fixture = await createDoctorFixture({
       packageJson: createInternalPackageJson(),
       extraFiles: {
-        'src/features/orders/domain/order.ts':
-          "import { repository } from '../adapters/repository'; export const order = repository;\n",
+        'src/features/orders/adapters/repository.ts': 'export const repository = 1;\n',
         'src/features/orders/application/createOrder.ts':
           "import { wire } from '../composition/wire'; export const createOrder = wire;\n",
-        'src/features/orders/adapters/repository.ts': 'export const repository = 1;\n',
         'src/features/orders/composition/wire.ts': 'export const wire = 1;\n',
+        'src/features/orders/domain/order.ts':
+          "import { repository } from '../adapters/repository'; export const order = repository;\n",
       },
     });
 

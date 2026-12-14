@@ -3,6 +3,7 @@ import { rm } from 'node:fs/promises';
 import { expect, test } from 'bun:test';
 
 import { analyzeDoctorTarget } from '../src/analysis.js';
+
 import { createDoctorFixture } from './testSupport.js';
 
 const packageName = '@ankhorage/scraper';

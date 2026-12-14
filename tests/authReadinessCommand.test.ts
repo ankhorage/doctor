@@ -4,6 +4,7 @@ import path from 'node:path';
 import { expect, test } from 'bun:test';
 
 import { findDoctorCommandByStandaloneName, runDoctorCommand } from '../src/commands.js';
+
 import { createCapturedCommandContext, createDoctorFixture } from './testSupport.js';
 
 test('doctor validate reports target and environment Auth readiness', async () => {
@@ -40,9 +41,9 @@ function createManifest() {
           callbackRoute: '/auth/callback',
           providers: [
             {
-              id: 'google',
-              enabled: true,
               credentialsRef: 'auth/oauth/google',
+              enabled: true,
+              id: 'google',
             },
           ],
         },

@@ -1,6 +1,7 @@
+import { describe, expect, test } from 'bun:test';
+
 import type { AppDeployTargetId } from '@ankhorage/contracts/deploy';
 import { APP_ENVIRONMENT_IDS } from '@ankhorage/contracts/environments';
-import { describe, expect, test } from 'bun:test';
 
 import { analyzeAuthReadiness } from '../src/authReadinessAnalysis.js';
 

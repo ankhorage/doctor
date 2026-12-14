@@ -21,9 +21,9 @@ export function resolveNativeAuthReadinessContext(input: {
 }
 
 export function createAuthReadinessMessage(input: {
-  readonly callbackScheme?: string;
   readonly missing: readonly string[];
   readonly target: AppDeployTargetId;
+  readonly callbackScheme?: string;
 }): string {
   const base =
     input.missing.length === 0
