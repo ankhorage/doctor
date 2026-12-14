@@ -18,7 +18,7 @@
     {
       "id": "npm",
       "label": "npm",
-      "value": "v0.15.41",
+      "value": "v0.16.0",
       "color": "cb3837"
     },
     {
@@ -1435,7 +1435,7 @@
       "modulePath": "src/analysis.ts",
       "sourceLocation": {
         "filePath": "src/analysis.ts",
-        "line": 38,
+        "line": 40,
         "column": 1
       },
       "exportPaths": [
@@ -1474,6 +1474,13 @@
           "type": "DoctorRepositoryMetadataOptions | undefined",
           "required": false,
           "description": null
+        },
+        {
+          "name": "requiredScriptContract",
+          "kind": "property",
+          "type": "\"devtools\" | \"legacy\" | undefined",
+          "required": false,
+          "description": null
         }
       ],
       "structuredRows": []
@@ -1489,7 +1496,7 @@
       "modulePath": "src/analysis.ts",
       "sourceLocation": {
         "filePath": "src/analysis.ts",
-        "line": 60,
+        "line": 64,
         "column": 1
       },
       "exportPaths": [
@@ -1824,7 +1831,7 @@
       "modulePath": "src/analysis.ts",
       "sourceLocation": {
         "filePath": "src/analysis.ts",
-        "line": 53,
+        "line": 57,
         "column": 1
       },
       "exportPaths": [
@@ -1879,7 +1886,7 @@
       "modulePath": "src/analysis.ts",
       "sourceLocation": {
         "filePath": "src/analysis.ts",
-        "line": 45,
+        "line": 49,
         "column": 1
       },
       "exportPaths": [
@@ -1940,7 +1947,7 @@
       "modulePath": "src/analysis.ts",
       "sourceLocation": {
         "filePath": "src/analysis.ts",
-        "line": 22,
+        "line": 24,
         "column": 1
       },
       "exportPaths": [
@@ -2094,7 +2101,7 @@
       "modulePath": "src/analysis.ts",
       "sourceLocation": {
         "filePath": "src/analysis.ts",
-        "line": 25,
+        "line": 27,
         "column": 1
       },
       "exportPaths": [
@@ -2113,7 +2120,7 @@
         {
           "name": "eligibility",
           "kind": "property",
-          "type": "\"applicable\" | \"archived\" | \"legacy\" | \"third-party\" | undefined",
+          "type": "\"legacy\" | \"applicable\" | \"archived\" | \"third-party\" | undefined",
           "required": false,
           "description": null
         },
@@ -2174,7 +2181,7 @@
       "modulePath": "src/analysis.ts",
       "sourceLocation": {
         "filePath": "src/analysis.ts",
-        "line": 20,
+        "line": 22,
         "column": 1
       },
       "exportPaths": [
@@ -2196,7 +2203,7 @@
       "modulePath": "src/analysis.ts",
       "sourceLocation": {
         "filePath": "src/analysis.ts",
-        "line": 21,
+        "line": 23,
         "column": 1
       },
       "exportPaths": [
@@ -2261,7 +2268,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/analysis.ts",
-        "line": 102,
+        "line": 109,
         "column": 1
       }
     },
@@ -2272,7 +2279,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/analysis.ts",
-        "line": 249,
+        "line": 257,
         "column": 1
       }
     },
@@ -2283,7 +2290,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/analysis.ts",
-        "line": 341,
+        "line": 349,
         "column": 1
       }
     },
@@ -2294,7 +2301,62 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/analysis.ts",
-        "line": 372,
+        "line": 380,
+        "column": 1
+      }
+    },
+    {
+      "name": "requiredScriptsForPackage",
+      "description": "Resolve the one required-script contract from host context or the declared Devtools toolchain.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/analysis.ts",
+        "line": 601,
+        "column": 1
+      }
+    },
+    {
+      "name": "requiredScriptContractForToolchain",
+      "description": "Select the Devtools owner contract from its canonical Rules Repository declaration.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/analysis.ts",
+        "line": 612,
+        "column": 1
+      }
+    },
+    {
+      "name": "findDevtoolsVersion",
+      "description": "Find the declared Devtools toolchain version from the supported manifest dependency fields.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/analysis.ts",
+        "line": 624,
+        "column": 1
+      }
+    },
+    {
+      "name": "isRulesRepositoryScriptNamespace",
+      "description": "Determine whether Devtools declares the Rules Repository release that introduced its namespace.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/analysis.ts",
+        "line": 631,
+        "column": 1
+      }
+    },
+    {
+      "name": "semanticVersionMajor",
+      "description": "Return a declared exact or caret-range semantic-version major, or a non-matching sentinel.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/analysis.ts",
+        "line": 645,
         "column": 1
       }
     },
@@ -2305,7 +2367,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/analysis.ts",
-        "line": 588,
+        "line": 651,
         "column": 1
       }
     },
@@ -2316,7 +2378,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/analysis.ts",
-        "line": 617,
+        "line": 680,
         "column": 1
       }
     },
@@ -2327,7 +2389,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/analysis.ts",
-        "line": 837,
+        "line": 900,
         "column": 1
       }
     },
@@ -2338,7 +2400,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/analysis.ts",
-        "line": 928,
+        "line": 991,
         "column": 1
       }
     },
@@ -2349,7 +2411,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/analysis.ts",
-        "line": 956,
+        "line": 1019,
         "column": 1
       }
     },
@@ -2360,7 +2422,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/analysis.ts",
-        "line": 966,
+        "line": 1029,
         "column": 1
       }
     },
@@ -2371,7 +2433,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/analysis.ts",
-        "line": 1008,
+        "line": 1071,
         "column": 1
       }
     },
@@ -2382,7 +2444,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/analysis.ts",
-        "line": 1029,
+        "line": 1092,
         "column": 1
       }
     },
@@ -2393,7 +2455,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/analysis.ts",
-        "line": 1040,
+        "line": 1103,
         "column": 1
       }
     },
@@ -2404,7 +2466,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/analysis.ts",
-        "line": 1070,
+        "line": 1133,
         "column": 1
       }
     },
@@ -2415,7 +2477,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/analysis.ts",
-        "line": 1107,
+        "line": 1170,
         "column": 1
       }
     },
@@ -2426,7 +2488,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/analysis.ts",
-        "line": 1130,
+        "line": 1193,
         "column": 1
       }
     },
@@ -2437,7 +2499,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/analysis.ts",
-        "line": 1153,
+        "line": 1216,
         "column": 1
       }
     },
@@ -2448,7 +2510,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/analysis.ts",
-        "line": 1176,
+        "line": 1239,
         "column": 1
       }
     },
@@ -2459,7 +2521,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/analysis.ts",
-        "line": 1195,
+        "line": 1258,
         "column": 1
       }
     },
@@ -2470,7 +2532,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/analysis.ts",
-        "line": 1210,
+        "line": 1273,
         "column": 1
       }
     },
@@ -2481,7 +2543,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/analysis.ts",
-        "line": 1217,
+        "line": 1280,
         "column": 1
       }
     },
@@ -2492,7 +2554,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/analysis.ts",
-        "line": 1260,
+        "line": 1323,
         "column": 1
       }
     },
@@ -2503,7 +2565,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/analysis.ts",
-        "line": 1274,
+        "line": 1337,
         "column": 1
       }
     },
@@ -2514,7 +2576,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/analysis.ts",
-        "line": 1279,
+        "line": 1342,
         "column": 1
       }
     },
@@ -2525,7 +2587,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/analysis.ts",
-        "line": 1283,
+        "line": 1346,
         "column": 1
       }
     },
@@ -2536,7 +2598,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/analysis.ts",
-        "line": 1290,
+        "line": 1353,
         "column": 1
       }
     },
@@ -2547,7 +2609,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/analysis.ts",
-        "line": 1295,
+        "line": 1358,
         "column": 1
       }
     },
@@ -2558,7 +2620,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/analysis.ts",
-        "line": 1299,
+        "line": 1362,
         "column": 1
       }
     },
@@ -2569,7 +2631,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/analysis.ts",
-        "line": 1311,
+        "line": 1374,
         "column": 1
       }
     },
@@ -2580,7 +2642,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/analysis.ts",
-        "line": 1320,
+        "line": 1383,
         "column": 1
       }
     },
@@ -2591,7 +2653,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/analysis.ts",
-        "line": 1324,
+        "line": 1387,
         "column": 1
       }
     },
@@ -2602,7 +2664,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/analysis.ts",
-        "line": 1328,
+        "line": 1391,
         "column": 1
       }
     },
@@ -2613,7 +2675,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/analysis.ts",
-        "line": 1332,
+        "line": 1395,
         "column": 1
       }
     },
@@ -2624,7 +2686,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/analysis.ts",
-        "line": 1336,
+        "line": 1399,
         "column": 1
       }
     },
@@ -2635,7 +2697,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/analysis.ts",
-        "line": 1341,
+        "line": 1404,
         "column": 1
       }
     },
@@ -2646,7 +2708,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/analysis.ts",
-        "line": 1345,
+        "line": 1408,
         "column": 1
       }
     },
@@ -5414,6 +5476,12 @@
       },
       {
         "fromSymbol": "analyzePackagePolicy",
+        "toSymbol": "requiredScriptsForPackage",
+        "callExpression": "requiredScriptsForPackage",
+        "sourcePath": "src/analysis.ts"
+      },
+      {
+        "fromSymbol": "analyzePackagePolicy",
         "toSymbol": "hasDependency",
         "callExpression": "hasDependency",
         "sourcePath": "src/analysis.ts"
@@ -5434,6 +5502,54 @@
         "fromSymbol": "analyzePackagePolicy",
         "toSymbol": "expectsParadox",
         "callExpression": "expectsParadox",
+        "sourcePath": "src/analysis.ts"
+      },
+      {
+        "fromSymbol": "requiredScriptsForPackage",
+        "toSymbol": "requiredScriptContractForToolchain",
+        "callExpression": "requiredScriptContractForToolchain",
+        "sourcePath": "src/analysis.ts"
+      },
+      {
+        "fromSymbol": "requiredScriptContractForToolchain",
+        "toSymbol": "isRulesRepositoryScriptNamespace",
+        "callExpression": "isRulesRepositoryScriptNamespace",
+        "sourcePath": "src/analysis.ts"
+      },
+      {
+        "fromSymbol": "requiredScriptContractForToolchain",
+        "toSymbol": "semanticVersionMajor",
+        "callExpression": "semanticVersionMajor",
+        "sourcePath": "src/analysis.ts"
+      },
+      {
+        "fromSymbol": "requiredScriptContractForToolchain",
+        "toSymbol": "findDevtoolsVersion",
+        "callExpression": "findDevtoolsVersion",
+        "sourcePath": "src/analysis.ts"
+      },
+      {
+        "fromSymbol": "findDevtoolsVersion",
+        "toSymbol": "isRecord",
+        "callExpression": "isRecord",
+        "sourcePath": "src/analysis.ts"
+      },
+      {
+        "fromSymbol": "isRulesRepositoryScriptNamespace",
+        "toSymbol": "isRecord",
+        "callExpression": "isRecord",
+        "sourcePath": "src/analysis.ts"
+      },
+      {
+        "fromSymbol": "isRulesRepositoryScriptNamespace",
+        "toSymbol": "parseSemanticVersion",
+        "callExpression": "parseSemanticVersion",
+        "sourcePath": "src/analysis.ts"
+      },
+      {
+        "fromSymbol": "semanticVersionMajor",
+        "toSymbol": "parseSemanticVersion",
+        "callExpression": "parseSemanticVersion",
         "sourcePath": "src/analysis.ts"
       },
       {
@@ -8156,8 +8272,38 @@
       },
       {
         "fromSymbol": "tests/packageScripts.test.ts",
+        "toSymbol": "createDevtoolsOwnerPackageJson",
+        "callExpression": "createDevtoolsOwnerPackageJson",
+        "sourcePath": "tests/packageScripts.test.ts"
+      },
+      {
+        "fromSymbol": "tests/packageScripts.test.ts",
+        "toSymbol": "createNamespacedPublicPackageJson",
+        "callExpression": "createNamespacedPublicPackageJson",
+        "sourcePath": "tests/packageScripts.test.ts"
+      },
+      {
+        "fromSymbol": "tests/packageScripts.test.ts",
         "toSymbol": "workflow",
         "callExpression": "workflow",
+        "sourcePath": "tests/packageScripts.test.ts"
+      },
+      {
+        "fromSymbol": "createNamespacedPublicPackageJson",
+        "toSymbol": "createPublicPackageJson",
+        "callExpression": "createPublicPackageJson",
+        "sourcePath": "tests/packageScripts.test.ts"
+      },
+      {
+        "fromSymbol": "createDevtoolsOwnerPackageJson",
+        "toSymbol": "createNamespacedPublicPackageJson",
+        "callExpression": "createNamespacedPublicPackageJson",
+        "sourcePath": "tests/packageScripts.test.ts"
+      },
+      {
+        "fromSymbol": "createDevtoolsOwnerPackageJson",
+        "toSymbol": "createPublicPackageJson",
+        "callExpression": "createPublicPackageJson",
         "sourcePath": "tests/packageScripts.test.ts"
       },
       {

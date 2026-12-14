@@ -507,7 +507,7 @@
     "modulePath": "src/analysis.ts",
     "sourceLocation": {
       "filePath": "src/analysis.ts",
-      "line": 38,
+      "line": 40,
       "column": 1
     },
     "exportPaths": [
@@ -546,6 +546,13 @@
         "type": "DoctorRepositoryMetadataOptions | undefined",
         "required": false,
         "description": null
+      },
+      {
+        "name": "requiredScriptContract",
+        "kind": "property",
+        "type": "\"devtools\" | \"legacy\" | undefined",
+        "required": false,
+        "description": null
       }
     ],
     "structuredRows": []
@@ -561,7 +568,7 @@
     "modulePath": "src/analysis.ts",
     "sourceLocation": {
       "filePath": "src/analysis.ts",
-      "line": 60,
+      "line": 64,
       "column": 1
     },
     "exportPaths": [
@@ -896,7 +903,7 @@
     "modulePath": "src/analysis.ts",
     "sourceLocation": {
       "filePath": "src/analysis.ts",
-      "line": 53,
+      "line": 57,
       "column": 1
     },
     "exportPaths": [
@@ -951,7 +958,7 @@
     "modulePath": "src/analysis.ts",
     "sourceLocation": {
       "filePath": "src/analysis.ts",
-      "line": 45,
+      "line": 49,
       "column": 1
     },
     "exportPaths": [
@@ -1012,7 +1019,7 @@
     "modulePath": "src/analysis.ts",
     "sourceLocation": {
       "filePath": "src/analysis.ts",
-      "line": 22,
+      "line": 24,
       "column": 1
     },
     "exportPaths": [
@@ -1166,7 +1173,7 @@
     "modulePath": "src/analysis.ts",
     "sourceLocation": {
       "filePath": "src/analysis.ts",
-      "line": 25,
+      "line": 27,
       "column": 1
     },
     "exportPaths": [
@@ -1185,7 +1192,7 @@
       {
         "name": "eligibility",
         "kind": "property",
-        "type": "\"applicable\" | \"archived\" | \"legacy\" | \"third-party\" | undefined",
+        "type": "\"legacy\" | \"applicable\" | \"archived\" | \"third-party\" | undefined",
         "required": false,
         "description": null
       },
@@ -1246,7 +1253,7 @@
     "modulePath": "src/analysis.ts",
     "sourceLocation": {
       "filePath": "src/analysis.ts",
-      "line": 20,
+      "line": 22,
       "column": 1
     },
     "exportPaths": [
@@ -1268,7 +1275,7 @@
     "modulePath": "src/analysis.ts",
     "sourceLocation": {
       "filePath": "src/analysis.ts",
-      "line": 21,
+      "line": 23,
       "column": 1
     },
     "exportPaths": [

@@ -160,7 +160,7 @@ Source: `src/packageMetadata.ts:13:14`
 
 Kind: `type`
 Module: `src/analysis.ts`
-Source: `src/analysis.ts:38:1`
+Source: `src/analysis.ts:40:1`
 
 ### Members
 
@@ -170,12 +170,13 @@ Source: `src/analysis.ts:38:1`
 | inputPath | property | `string \| undefined` | no |  |
 | mode | property | `DoctorTargetMode` | yes |  |
 | repositoryMetadata | property | `DoctorRepositoryMetadataOptions \| undefined` | no |  |
+| requiredScriptContract | property | `"devtools" \| "legacy" \| undefined` | no |  |
 
 ## DoctorAnalysisResult
 
 Kind: `type`
 Module: `src/analysis.ts`
-Source: `src/analysis.ts:60:1`
+Source: `src/analysis.ts:64:1`
 
 ### Members
 
@@ -265,7 +266,7 @@ Source: `src/diagnostics.ts:19:1`
 
 Kind: `type`
 Module: `src/analysis.ts`
-Source: `src/analysis.ts:53:1`
+Source: `src/analysis.ts:57:1`
 
 ### Members
 
@@ -280,7 +281,7 @@ Source: `src/analysis.ts:53:1`
 
 Kind: `type`
 Module: `src/analysis.ts`
-Source: `src/analysis.ts:45:1`
+Source: `src/analysis.ts:49:1`
 
 ### Members
 
@@ -296,7 +297,7 @@ Source: `src/analysis.ts:45:1`
 
 Kind: `unknown`
 Module: `src/analysis.ts`
-Source: `src/analysis.ts:22:1`
+Source: `src/analysis.ts:24:1`
 
 ## DoctorPolicyProfile
 
@@ -334,14 +335,14 @@ Source: `src/readiness.ts:5:1`
 
 Kind: `type`
 Module: `src/analysis.ts`
-Source: `src/analysis.ts:25:1`
+Source: `src/analysis.ts:27:1`
 
 ### Members
 
 | Name | Kind | Type | Required | Description |
 | --- | --- | --- | --- | --- |
 | applicabilityDiagnostic | property | `string \| undefined` | no |  |
-| eligibility | property | `"applicable" \| "archived" \| "legacy" \| "third-party" \| undefined` | no |  |
+| eligibility | property | `"legacy" \| "applicable" \| "archived" \| "third-party" \| undefined` | no |  |
 | enforce | property | `boolean \| undefined` | no |  |
 | managed | property | `boolean \| undefined` | no |  |
 | profile | property | `"non-source" \| "source" \| undefined` | no |  |
@@ -356,13 +357,13 @@ Source: `src/diagnostics.ts:22:1`
 
 Kind: `unknown`
 Module: `src/analysis.ts`
-Source: `src/analysis.ts:20:1`
+Source: `src/analysis.ts:22:1`
 
 ## DoctorTargetMode
 
 Kind: `unknown`
 Module: `src/analysis.ts`
-Source: `src/analysis.ts:21:1`
+Source: `src/analysis.ts:23:1`
 
 ## runCli
 

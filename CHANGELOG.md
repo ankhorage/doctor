@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.16.0
+
+### Minor Changes
+
+- 769f114: Validate the Devtools required-script namespace from the declared toolchain or explicit migration context while preserving the legacy contract during the staged migration.
+
 ## 0.15.41
 
 ### Patch Changes
