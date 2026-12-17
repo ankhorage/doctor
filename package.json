@@ -143,7 +143,7 @@
     "@ankhorage/rules-architecture": "^0.8.0",
     "@ankhorage/rules-repository": "^0.9.0",
     "@ankhorage/rules-repository-legacy": "npm:@ankhorage/rules-repository@0.7.0",
-    "@ankhorage/utility": "^1.13.0"
+    "@ankhorage/utility": "^1.14.0"
   },
   "devDependencies": {
     "@ankhorage/ankh": "^0.13.8",
