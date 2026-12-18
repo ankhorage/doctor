@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.16.16
+
+### Patch Changes
+
+- cace3bd: Update dependencies: `@ankhorage/contracts`.
+- 90ea456: Update dependencies: `@ankhorage/contracts`.
+
 ## 0.16.15
 
 ### Patch Changes
