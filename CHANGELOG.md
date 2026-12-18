@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.16.17
+
+### Patch Changes
+
+- df1a686: Update dependencies: `@ankhorage/contracts`.
+
 ## 0.16.16
 
 ### Patch Changes
