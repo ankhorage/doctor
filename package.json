@@ -136,7 +136,7 @@
     "version-packages": "ankhorage-changeset version"
   },
   "dependencies": {
-    "@ankhorage/auth-supabase": "^2.2.1",
+    "@ankhorage/auth-supabase": "^2.3.0",
     "@ankhorage/capability": "^0.2.3",
     "@ankhorage/contracts": "^29.15.0",
     "@ankhorage/dependency-graph": "^1.5.3",
