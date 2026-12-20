@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.16.29
+
+### Patch Changes
+
+- bada99b: Update dependencies: `@ankhorage/auth-supabase`.
+
 ## 0.16.28
 
 ### Patch Changes
