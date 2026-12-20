@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.16.26
+
+### Patch Changes
+
+- d90a24d: Update dependencies: `@ankhorage/contracts`.
+
 ## 0.16.25
 
 ### Patch Changes
