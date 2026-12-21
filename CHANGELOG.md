@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.16.38
+
+### Patch Changes
+
+- a1a6b0a: Update dependencies: `@ankhorage/auth-supabase`.
+
 ## 0.16.37
 
 ### Patch Changes
