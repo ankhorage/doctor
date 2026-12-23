@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.16.48
+
+### Patch Changes
+
+- 1130dac: Update dependencies: `@ankhorage/auth-supabase`.
+
 ## 0.16.47
 
 ### Patch Changes
