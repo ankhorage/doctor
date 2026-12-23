@@ -138,7 +138,7 @@
   "dependencies": {
     "@ankhorage/auth-supabase": "^2.3.15",
     "@ankhorage/capability": "^0.2.3",
-    "@ankhorage/contracts": "^29.27.0",
+    "@ankhorage/contracts": "^29.27.1",
     "@ankhorage/dependency-graph": "^1.5.3",
     "@ankhorage/rules-architecture": "^0.8.0",
     "@ankhorage/rules-repository": "^0.9.0",
