@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.16.61
+
+### Patch Changes
+
+- cc7f4dc: Update dependencies: `@ankhorage/utility`.
+
 ## 0.16.60
 
 ### Patch Changes
