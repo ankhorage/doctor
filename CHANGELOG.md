@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.16.59
+
+### Patch Changes
+
+- e1f1a93: Update dependencies: `@ankhorage/capability`.
+
 ## 0.16.58
 
 ### Patch Changes
