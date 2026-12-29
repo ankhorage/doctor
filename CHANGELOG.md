@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.16.70
+
+### Patch Changes
+
+- fa26cad: Update dependencies: `@ankhorage/utility`.
+
 ## 0.16.69
 
 ### Patch Changes
