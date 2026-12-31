@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.16.79
+
+### Patch Changes
+
+- b7287f3: Update dependencies: `@ankhorage/utility`.
+
 ## 0.16.78
 
 ### Patch Changes
