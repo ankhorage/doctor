@@ -2,3 +2,5 @@ dist
 node_modules
 *.tsbuildinfo
 .DS_Store
+.eslintcache
+node_modules/.cache/prettier/.prettier-cache
