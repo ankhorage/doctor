@@ -119,21 +119,19 @@
   },
   "scripts": {
     "build": "rm -rf dist tsconfig.tsbuildinfo tsconfig.build.tsbuildinfo && bun x tsc -p tsconfig.build.json",
-    "changeset": "ankhorage-changeset",
-    "changeset:status": "ankhorage-changeset status --since=origin/main",
     "devtools:changeset:create": "ankh devtools changeset create",
     "devtools:changeset:status": "ankh devtools changeset status",
     "devtools:changeset:version": "ankh devtools changeset version",
+    "devtools:fallow:check": "ankh devtools fallow check",
+    "devtools:format:apply": "ankh devtools format apply",
+    "devtools:format:check": "ankh devtools format check",
+    "devtools:knip:check": "ankh devtools knip check",
+    "devtools:lint:apply": "ankh devtools lint apply",
+    "devtools:lint:check": "ankh devtools lint check",
     "docs": "bunx @ankhorage/paradox && ankhorage-prettier --write README.md paradox",
-    "format": "ankhorage-prettier --write .",
-    "format:check": "ankhorage-prettier --check .",
-    "knip:check": "ankhorage-knip",
-    "lint": "ankhorage-eslint . --max-warnings=0",
-    "lint:fix": "ankhorage-eslint . --fix --max-warnings=0",
     "test": "bun test",
     "test:standalone": "bun test tests/standaloneContract.test.ts",
-    "typecheck": "bun x tsc --noEmit -p tsconfig.json",
-    "version-packages": "ankhorage-changeset version"
+    "typecheck": "bun x tsc --noEmit -p tsconfig.json"
   },
   "dependencies": {
     "@ankhorage/auth-supabase": "^2.3.19",
